@@ -1,0 +1,92 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2026.1 (win64) Build 6511674 Tue Jun 16 11:02:23 MDT 2026
+| Date         : Wed Nov 25 20:24:50 2026
+| Host         : DESKTOP-RRPNIR0 running 64-bit major release  (build 9200)
+| Command      : report_control_sets -verbose -file top_control_sets_placed.rpt
+| Design       : top
+| Device       : xc7a100t
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Control Set Information
+
+Table of Contents
+-----------------
+1. Summary
+2. Histogram
+3. Flip-Flop Distribution
+4. Detailed Control Set Information
+
+1. Summary
+----------
+
++----------------------------------------------------------+-------+
+|                          Status                          | Count |
++----------------------------------------------------------+-------+
+| Total control sets                                       |    14 |
+|    Minimum number of control sets                        |    14 |
+|    Addition due to synthesis replication                 |     0 |
+|    Addition due to physical synthesis replication        |     0 |
+| Unused register locations in slices containing registers |    56 |
++----------------------------------------------------------+-------+
+* Control sets can be merged at opt_design using control_set_merge or merge_equivalent_drivers
+** Run report_qor_suggestions for automated merging and remapping suggestions
+
+
+2. Histogram
+------------
+
++--------------------+-------+
+|       Fanout       | Count |
++--------------------+-------+
+| Total control sets |    14 |
+| >= 0 to < 4        |     3 |
+| >= 4 to < 6        |     1 |
+| >= 6 to < 8        |     2 |
+| >= 8 to < 10       |     1 |
+| >= 10 to < 12      |     1 |
+| >= 12 to < 14      |     0 |
+| >= 14 to < 16      |     2 |
+| >= 16              |     4 |
++--------------------+-------+
+* Control sets can be remapped at either synth_design or opt_design
+
+
+3. Flip-Flop Distribution
+-------------------------
+
++--------------+-----------------------+------------------------+-----------------+--------------+
+| Clock Enable | Synchronous Set/Reset | Asynchronous Set/Reset | Total Registers | Total Slices |
++--------------+-----------------------+------------------------+-----------------+--------------+
+| No           | No                    | No                     |              14 |            6 |
+| No           | No                    | Yes                    |               0 |            0 |
+| No           | Yes                   | No                     |              79 |           26 |
+| Yes          | No                    | No                     |               0 |            0 |
+| Yes          | No                    | Yes                    |               0 |            0 |
+| Yes          | Yes                   | No                     |              83 |           27 |
++--------------+-----------------------+------------------------+-----------------+--------------+
+
+
+4. Detailed Control Set Information
+-----------------------------------
+
++----------------------+-------------------------+--------------------------+------------------+----------------+--------------+
+|     Clock Signal     |      Enable Signal      |     Set/Reset Signal     | Slice Load Count | Bel Load Count | Bels / Slice |
++----------------------+-------------------------+--------------------------+------------------+----------------+--------------+
+|  CLK100MHZ_IBUF_BUFG | u_hr/fault_i_1__1_n_0   | rst                      |                1 |              1 |         1.00 |
+|  CLK100MHZ_IBUF_BUFG | u_spo2/fault_i_1__0_n_0 | rst                      |                1 |              1 |         1.00 |
+|  CLK100MHZ_IBUF_BUFG | u_temp/fault_i_1_n_0    | rst                      |                1 |              1 |         1.00 |
+|  CLK100MHZ_IBUF_BUFG | u_pwr/cnt[0]            | rst                      |                1 |              4 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | u_uart/u_tx/sh_0[0]     | rst                      |                3 |              6 |         2.00 |
+|  CLK100MHZ_IBUF_BUFG | u_uart/data[0]          | rst                      |                2 |              6 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG |                         | u_pwr/rst_sync_reg[1]_0  |                3 |              9 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | u_tick/E[0]             | rst                      |                2 |             10 |         5.00 |
+|  CLK100MHZ_IBUF_BUFG |                         |                          |                6 |             14 |         2.33 |
+|  CLK100MHZ_IBUF_BUFG |                         | u_hr/flag_reg_0          |                4 |             15 |         3.75 |
+|  CLK100MHZ_IBUF_BUFG |                         | u_tick/cnt[0]_i_1__4_n_0 |                5 |             19 |         3.80 |
+|  CLK100MHZ_IBUF_BUFG | u_feat/win_done_i_1_n_0 | rst                      |                5 |             23 |         4.60 |
+|  CLK100MHZ_IBUF_BUFG | u_feat/valid_d          | rst                      |               11 |             31 |         2.82 |
+|  CLK100MHZ_IBUF_BUFG |                         | rst                      |               14 |             36 |         2.57 |
++----------------------+-------------------------+--------------------------+------------------+----------------+--------------+
+
+
